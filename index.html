@@ -171,6 +171,17 @@
   .topic span{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:rgba(255,226,192,.65)}
   .topic:disabled,.lesson:disabled{opacity:.35;cursor:default}
   /* ---------- 写 Escritura: papel con cuadrícula 米字格 y trazos con el dedo ---------- */
+  /* 配 Parejas: significado al acertar y repaso al fallar */
+  .ptoast{position:fixed;left:50%;z-index:6;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 18px;border-radius:18px;
+    background:rgba(20,60,34,.82);border:1px solid rgba(140,240,170,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 30px -12px rgba(0,0,0,.8);text-align:center}
+  .ptoast b{font:700 26px/1.2 var(--zh);color:#fff} .ptoast span{font:600 15px var(--serif)} .ptoast em{font:600 14px var(--sans);font-style:normal;color:#dfffe8}
+  .prev{position:fixed;left:50%;z-index:5;width:min(480px,calc(100% - 32px));transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:24px;
+    background:linear-gradient(180deg,rgba(80,12,16,.94),rgba(26,3,7,.96));border:1px solid var(--hair);box-shadow:0 24px 50px -18px rgba(0,0,0,.85)}
+  .prev .rd-next{opacity:1;margin-top:4px}
+  .pr-head{font:500 14px/1.4 var(--sans);color:rgba(255,232,200,.9)} .pr-head b{font-family:var(--zh);color:#ffd27a}
+  .pr-row{display:grid;grid-template-columns:20px auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:rgba(255,236,214,.06);border:1px solid rgba(255,212,145,.14)}
+  .pr-row i{grid-row:span 2;font-style:normal;font-weight:700;color:rgba(255,226,192,.5)} .pr-row.ok i{color:#8ee6b4} .pr-row.bad{border-color:rgba(255,120,100,.5);background:rgba(180,30,30,.18)} .pr-row.bad i{color:#ff8a78}
+  .pr-row b{grid-row:span 2;font:700 22px/1.2 var(--zh);color:#fff1d2} .pr-row span{font:600 14px var(--serif)} .pr-row em{font:500 13px var(--sans);font-style:normal;color:rgba(255,232,200,.8)}
   /* 读 Lee y entiende */
   .read{position:fixed;left:50%;z-index:5;width:min(480px,calc(100% - 32px));display:flex;flex-direction:column;align-items:stretch;gap:12px;transform:translateX(-50%);opacity:0}
   .rd-card{padding:22px 18px 18px;border-radius:24px;text-align:center;
@@ -234,6 +245,8 @@
     box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .2s}
   .pyt.on .sw{background:linear-gradient(180deg,#f3c56b,#be6e28)}
   .pyt.on .sw::after{transform:translateX(18px)}
+  .pyt + .pyt{margin-top:8px}
+  body.noaudio .rv-say, body.noaudio #coin-tag{display:none!important}
   .go{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:18px;cursor:pointer;font:700 16px var(--sans);color:#3a0306;
     background:linear-gradient(180deg,#f7d78c,#d9963c);box-shadow:inset 0 1px 0 rgba(255,250,230,.6),0 10px 24px -12px rgba(0,0,0,.9)}
   .go:active{transform:scale(.98)}
@@ -326,7 +339,7 @@ const VOCAB = [
   { espanol: "Madera", chino: "木", pinyin: "mù" }, { espanol: "Bosque", chino: "林", pinyin: "lín" },
   { espanol: "Mujer", chino: "女", pinyin: "nǚ" }, { espanol: "Fuego", chino: "火", pinyin: "huǒ" },
   { espanol: "Persona", chino: "人", pinyin: "rén" },
-  { espanol: "Cero", chino: "零", pinyin: "líng" }, { espanol: "Cien", chino: "百", pinyin: "bǎi" },
+  { espanol: "Cero", chino: "零", pinyin: "líng", syn: 'cero' }, { espanol: "Cien", chino: "百", pinyin: "bǎi" },
   { espanol: "Yo", chino: "我", pinyin: "wǒ" }, { espanol: "Tú", chino: "你", pinyin: "nǐ" },
   { espanol: "Bien, bueno", chino: "好", pinyin: "hǎo" }, { espanol: "Muy", chino: "很", pinyin: "hěn" },
   // Lección 1 (l: 1): 你忙吗 · 你要咖啡吗 · caracteres básicos · número de página
@@ -342,7 +355,7 @@ const VOCAB = [
   { espanol: "Querer", chino: "要", pinyin: "yào", l: 1 }, { espanol: "Beber", chino: "喝", pinyin: "hē", l: 1 },
   { espanol: "Café", chino: "咖啡", pinyin: "kāfēi", l: 1 },
   { espanol: "Clavo", chino: "丁", pinyin: "dīng", l: 1 }, { espanol: "Cuchillo", chino: "刀", pinyin: "dāo", l: 1 },
-  { espanol: "Otra vez", chino: "又", pinyin: "yòu", l: 1 }, { espanol: "Grande", chino: "大", pinyin: "dà", l: 1 },
+  { espanol: "Otra vez", chino: "又", pinyin: "yòu", l: 1, syn: 'otra' }, { espanol: "Grande", chino: "大", pinyin: "dà", l: 1 },
   { espanol: "Boca", chino: "口", pinyin: "kǒu", l: 1 }, { espanol: "Tierra", chino: "土", pinyin: "tǔ", l: 1 },
   { espanol: "Monja budista", chino: "尼", pinyin: "ní", l: 1 }, { espanol: "Poder", chino: "可", pinyin: "kě", l: 1 },
   { espanol: "Ordinal (1.º, 2.º…)", chino: "第", pinyin: "dì", l: 1 }, { espanol: "Página", chino: "页", pinyin: "yè", l: 1 },
@@ -400,7 +413,7 @@ const VOCAB = [
   { espanol: "Solo, solamente", chino: "只", pinyin: "zhǐ", l: 4 }, { espanol: "Palabra", chino: "言", pinyin: "yán", l: 4 },
   { espanol: "Extremadamente", chino: "非常", pinyin: "fēicháng", l: 4 }, { espanol: "Súper (coloquial)", chino: "超级", pinyin: "chāojí", l: 4 },
   { espanol: "¡Ánimo!", chino: "加油", pinyin: "jiāyóu", l: 4 },
-  { espanol: "Semana", chino: "星期", pinyin: "xīngqī", l: 4 }, { espanol: "Día (del mes)", chino: "号", pinyin: "hào", l: 4 },
+  { espanol: "Semana", chino: "星期", pinyin: "xīngqī", l: 4 }, { espanol: "Número; día (del mes)", chino: "号", pinyin: "hào", l: 4 },
   { espanol: "Cielo; día", chino: "天", pinyin: "tiān", l: 4 },
   { espanol: "¿Qué?", chino: "什么", pinyin: "shénme", l: 4 }, { espanol: "Estudiar, aprender", chino: "学习", pinyin: "xuéxí", l: 4 },
   { espanol: "Estudiante", chino: "学生", pinyin: "xuésheng", l: 4 }, { espanol: "Idioma, lengua", chino: "语言", pinyin: "yǔyán", l: 4 },
@@ -408,6 +421,31 @@ const VOCAB = [
   { espanol: "Hospital", chino: "医院", pinyin: "yīyuàn", l: 4 }, { espanol: "Partícula «de» (posesión)", chino: "的", pinyin: "de", l: 4 },
   { espanol: "Canadá", chino: "加拿大", pinyin: "Jiānádà", l: 4 },
   { espanol: "Años (de edad)", chino: "岁", pinyin: "suì", l: 4 },
+  { espanol: "¡Cuidado!, ¡atención!", chino: "小心", pinyin: "xiǎoxīn", l: 4 }, { espanol: "Feliz, alegre", chino: "快乐", pinyin: "kuàilè", l: 4 },
+  { espanol: "Desear (felicitar)", chino: "祝", pinyin: "zhù", l: 4 }, { espanol: "Canción", chino: "歌", pinyin: "gē", l: 4 },
+  // Lección 5 (l: 5): 餐厅在哪儿 · dónde está · gracias y perdón · 了
+  { espanol: "Comedor, restaurante", chino: "餐厅", pinyin: "cāntīng", l: 5, syn: 'rest' }, { espanol: "Restaurante", chino: "餐馆", pinyin: "cānguǎn", l: 5, syn: 'rest' },
+  { espanol: "Restaurante", chino: "饭馆", pinyin: "fànguǎn", l: 5, syn: 'rest' }, { espanol: "Restaurante; hotel", chino: "饭店", pinyin: "fàndiàn", l: 5, syn: 'rest' },
+  { espanol: "Comida; arroz cocido", chino: "饭", pinyin: "fàn", l: 5 }, { espanol: "Tienda", chino: "店", pinyin: "diàn", l: 5 },
+  { espanol: "Estar (en un sitio)", chino: "在", pinyin: "zài", l: 5 },
+  { espanol: "¿Dónde?", chino: "哪儿", pinyin: "nǎr", l: 5, syn: 'donde' }, { espanol: "¿Dónde?", chino: "哪里", pinyin: "nǎli", l: 5, syn: 'donde' },
+  { espanol: "¿Dónde?", chino: "哪边", pinyin: "nǎbiān", l: 5, syn: 'donde' },
+  { espanol: "Aquí", chino: "这儿", pinyin: "zhèr", l: 5, syn: 'aqui' }, { espanol: "Aquí", chino: "这里", pinyin: "zhèli", l: 5, syn: 'aqui' },
+  { espanol: "Aquí", chino: "这边", pinyin: "zhèbiān", l: 5, syn: 'aqui' },
+  { espanol: "Allí", chino: "那儿", pinyin: "nàr", l: 5, syn: 'alli' }, { espanol: "Allí", chino: "那里", pinyin: "nàli", l: 5, syn: 'alli' },
+  { espanol: "Allí", chino: "那边", pinyin: "nàbiān", l: 5, syn: 'alli' },
+  { espanol: "Residencia de estudiantes", chino: "宿舍", pinyin: "sùshè", l: 5 }, { espanol: "Sentarse", chino: "坐", pinyin: "zuò", l: 5 },
+  { espanol: "Gracias, dar las gracias", chino: "谢谢", pinyin: "xièxie", l: 5 },
+  { espanol: "De nada", chino: "不谢", pinyin: "búxiè", l: 5, syn: 'denada' }, { espanol: "De nada", chino: "不用谢", pinyin: "búyòng xiè", l: 5, syn: 'denada' },
+  { espanol: "De nada", chino: "不客气", pinyin: "bú kèqi", l: 5, syn: 'denada' },
+  { espanol: "Lo siento, perdón", chino: "对不起", pinyin: "duìbuqǐ", l: 5 }, { espanol: "No importa, da igual", chino: "没关系", pinyin: "méi guānxi", l: 5 },
+  { espanol: "Saber", chino: "知道", pinyin: "zhīdào", l: 5 }, { espanol: "¡Hasta luego!, adiós", chino: "再见", pinyin: "zàijiàn", l: 5 },
+  { espanol: "Otra vez", chino: "再", pinyin: "zài", l: 5, syn: 'otra' }, { espanol: "Ver", chino: "见", pinyin: "jiàn", l: 5 },
+  { espanol: "Señorita, chica joven", chino: "小姐", pinyin: "xiǎojiě", l: 5 }, { espanol: "Hermana mayor", chino: "姐姐", pinyin: "jiějie", l: 5 },
+  { espanol: "Piso, planta", chino: "层", pinyin: "céng", l: 5 }, { espanol: "Cero (escrito 〇)", chino: "〇", pinyin: "líng", l: 5, syn: 'cero' },
+  { espanol: "No necesitar, no hace falta", chino: "不用", pinyin: "búyòng", l: 5 }, { espanol: "Usar", chino: "用", pinyin: "yòng", l: 5 },
+  { espanol: "Tarde (llegar tarde)", chino: "晚", pinyin: "wǎn", l: 5 },
+  { espanol: "Partícula: ya está hecho / cambio", chino: "了", pinyin: "le", l: 5 },
 ];
 VOCAB.find(v => v.chino === '老师').syn = 'prof';   // 老师 y 师 = «Profesor»
 // Caracteres que se aprenden a ESCRIBIR en clase (tema «Caracteres»); el resto es vocabulario
@@ -596,6 +634,49 @@ const PHRASES = {
   gxRenshi:      { l: 4, t: [T('很','Hěn'), T('高兴','gāoxìng'), T('认识','rènshi'), T('你','nǐ'), T('。','.')], es: 'Encantado de conocerte.',
                    alts: [['认识', '你', '很', '高兴']] },
   yeGxRenshi:    { l: 4, t: [T('我','Wǒ'), T('也','yě'), T('很','hěn'), T('高兴','gāoxìng'), T('认识','rènshi'), T('你','nǐ'), T('。','.')], es: 'Yo también estoy encantado de conocerte.' },
+  xiaoxin:       { l: 4, t: [T('小心','Xiǎoxīn'), T('！','!')], es: '¡Cuidado!' },
+  zhuShengri:    { l: 4, voc: true, t: [T('祝','Zhù'), T('你','nǐ'), T('生日','shēngrì'), T('快乐','kuàilè'), T('！','!')], es: '¡Feliz cumpleaños! (te deseo un feliz cumpleaños)' },
+  shengriGe:     { l: 4, t: [T('生日','Shēngrì'), T('快乐','kuàilè'), T('歌','gē')], es: 'La canción de «Cumpleaños feliz».' },
+  woKuaile:      { l: 4, t: [T('我','Wǒ'), T('很','hěn'), T('快乐','kuàilè'), T('。','.')], es: 'Soy muy feliz.' },
+  // Lección 5 · 餐厅在哪儿
+  cantingNarQ:   { l: 5, t: [T('餐厅','Cāntīng'), T('在','zài'), T('哪儿','nǎr'), T('？','?')], es: '¿Dónde está el comedor?' },
+  cantingErCeng: { l: 5, t: [T('餐厅','Cāntīng'), T('在','zài'), T('二','èr'), T('层','céng'), T('。','.')], es: 'El comedor está en el segundo piso.' },
+  susheYiCeng:   { l: 5, t: [T('宿舍','Sùshè'), T('在','zài'), T('一','yī'), T('层','céng'), T('。','.')], es: 'La residencia está en el primer piso.' },
+  wxyNarQ:       { l: 5, t: [T('王小云','Wáng Xiǎoyún'), T('在','zài'), T('哪儿','nǎr'), T('？','?')], es: '¿Dónde está Wang Xiaoyun?' },
+  taZaiSushe:    { l: 5, t: [T('她','Tā'), T('在','zài'), T('宿舍','sùshè'), T('。','.')], es: 'Está en la residencia.' },
+  taZaiCanting:  { l: 5, t: [T('她','Tā'), T('在','zài'), T('餐厅','cāntīng'), T('。','.')], es: 'Está en el comedor.' },
+  songHua:       { l: 5, t: [T('宋华','Sòng Huá'), T('在','zài'), T('餐厅','cāntīng'), T('。','.')], es: 'Song Hua está en el comedor.' },
+  woZaiZg:       { l: 5, t: [T('我','Wǒ'), T('在','zài'), T('中国','Zhōngguó'), T('。','.')], es: 'Estoy en China.' },
+  babaYiyuan:    { l: 5, t: [T('我','Wǒ'), T('爸爸','bàba'), T('在','zài'), T('医院','yīyuàn'), T('。','.')], es: 'Mi padre está en el hospital.' },
+  canguanZher:   { l: 5, t: [T('餐馆','Cānguǎn'), T('在','zài'), T('这儿','zhèr'), T('。','.')], es: 'El restaurante está aquí.' },
+  fandianNar:    { l: 5, t: [T('饭店','Fàndiàn'), T('在','zài'), T('那儿','nàr'), T('。','.')], es: 'El restaurante está allí.' },
+  zaiMaQ:        { l: 5, t: [T('王小云','Wáng Xiǎoyún'), T('在','zài'), T('吗','ma'), T('？','?')], es: '¿Está Wang Xiaoyun?' },
+  taZai:         { l: 5, t: [T('她','Tā'), T('在','zài'), T('。','.')], es: 'Sí, está.' },
+  taBuZai:       { l: 5, t: [T('她','Tā'), T('不','bú'), T('在','zài'), T('。','.')], es: 'No está.' },
+  wxySusheQ:     { l: 5, t: [T('请问','Qǐngwèn'), T('，',','), T('这','zhè'), T('是','shì'), T('王小云','Wáng Xiǎoyún'), T('的','de'), T('宿舍','sùshè'), T('吗','ma'), T('？','?')], es: 'Perdone, ¿es esta la residencia de Wang Xiaoyun?' },
+  qingZuo:       { l: 5, t: [T('请','Qǐng'), T('坐','zuò'), T('！','!')], es: '¡Siéntese, por favor!' },
+  zhidaoQ:       { l: 5, voc: true, t: [T('你','Nǐ'), T('知道','zhīdào'), T('餐厅','cāntīng'), T('在','zài'), T('哪儿','nǎr'), T('吗','ma'), T('？','?')], es: '¿Sabes dónde está el comedor?' },
+  buZhidao:      { l: 5, t: [T('对不起','Duìbuqǐ'), T('，',','), T('我','wǒ'), T('不','bù'), T('知道','zhīdào'), T('。','.')], es: 'Lo siento, no lo sé.' },
+  xiexie:        { l: 5, t: [T('谢谢','Xièxie'), T('！','!')], es: '¡Gracias!' },
+  buxie:         { l: 5, t: [T('不谢','Búxiè'), T('。','.')], es: 'De nada.' },
+  buyongxie:     { l: 5, t: [T('不用谢','Búyòng xiè'), T('。','.')], es: 'De nada (no hace falta que me des las gracias).' },
+  bukeqi:        { l: 5, t: [T('不客气','Bú kèqi'), T('。','.')], es: 'De nada.' },
+  duibuqi:       { l: 5, t: [T('对不起','Duìbuqǐ'), T('！','!')], es: '¡Lo siento!' },
+  meiguanxi:     { l: 5, t: [T('没关系','Méi guānxi'), T('。','.')], es: 'No pasa nada.' },
+  laiWanLe:      { l: 5, t: [T('对不起','Duìbuqǐ'), T('，',','), T('我','wǒ'), T('来','lái'), T('晚','wǎn'), T('了','le'), T('。','.')], es: 'Perdón, llego tarde.' },
+  zaijian:       { l: 5, t: [T('再见','Zàijiàn'), T('！','!')], es: '¡Adiós!' },
+  heLeKafei:     { l: 5, t: [T('我','Wǒ'), T('喝','hē'), T('了','le'), T('咖啡','kāfēi'), T('。','.')], es: 'Me he tomado el café (ya está hecho).' },
+  haoLe:         { l: 5, t: [T('我','Wǒ'), T('好','hǎo'), T('了','le'), T('。','.')], es: 'Ya estoy bien (antes no lo estaba).' },
+  // Diálogos del libro (lección 5)
+  shiQingZuo:    { l: 5, t: [T('是','Shì'), T('。','.'), T('请','qǐng'), T('进','jìn'), T('，',','), T('请','qǐng'), T('坐','zuò'), T('。','.')], es: 'Sí. Pase, siéntese, por favor.' },
+  taNarQ:        { l: 5, t: [T('她','Tā'), T('在','zài'), T('哪儿','nǎr'), T('？','?')], es: '¿Dónde está ella?' },
+  meiguanxiZj:   { l: 5, t: [T('没关系','Méi guānxi'), T('。','.'), T('好','hǎo'), T('，',','), T('再见','zàijiàn'), T('。','.')], es: 'No importa. Bueno, hasta luego.' },
+  xiaojieCtQ:    { l: 5, t: [T('小姐','Xiǎojiě'), T('，',','), T('请问','qǐngwèn'), T('餐厅','cāntīng'), T('在','zài'), T('哪儿','nǎr'), T('？','?')], es: 'Señorita, ¿podría decirme dónde está el comedor?' },
+  zai204:        { l: 5, t: [T('在','Zài'), T('二','èr'), T('层','céng'), T('二〇四','èr líng sì'), T('号','hào'), T('。','.')], es: 'En el segundo piso, número 204.' },
+  womenZher:     { l: 5, t: [T('大为','Dàwéi'), T('，',','), T('我们','wǒmen'), T('在','zài'), T('这儿','zhèr'), T('。','.')], es: 'Dawei, estamos aquí.' },
+  dingXiaojie:   { l: 5, t: [T('丁','Dīng'), T('小姐','xiǎojiě'), T('，',','), T('您','nín'), T('好','hǎo'), T('！','!')], es: '¡Hola, señorita Ding!' },
+  jiejie:        { l: 5, t: [T('这','Zhè'), T('是','shì'), T('我','wǒ'), T('姐姐','jiějie'), T('。','.')], es: 'Esta es mi hermana mayor.' },
+  buyong:        { l: 5, t: [T('不用','Búyòng'), T('。','.')], es: 'No hace falta.' },
   dingXs:   { l: 4, t: [T('丁','Dīng'), T('先生','xiānsheng'), T('，',','), T('您','nín'), T('好','hǎo'), T('！','!')], es: '¡Buenos días, señor Ding!' },
 };
 const isPunct = tok => /[！？，。、]/.test(tok.c);
@@ -638,6 +719,19 @@ const REPLIES = [
   // Lección 4
   { q: 'jinlaiQ', ok: ['qingJin'], bad: ['taJizhe', 'henMang', 'xingWang', 'yao', 'jinlaiQ'] },
   { q: 'guixingQ', ok: ['xingWang', 'xingLin'], bad: ['taJizhe', 'nihao', 'yao', 'keyi', 'qingJin'] },
+  // Lección 5
+  { q: 'cantingNarQ', ok: ['cantingErCeng', 'buZhidao'], bad: ['nihao', 'yaoCha', 'jiayou', 'zaijian', 'xiexie'] },
+  { q: 'xiaojieCtQ', ok: ['zai204', 'cantingErCeng', 'buZhidao'], bad: ['nihao', 'yaoCha', 'jiayou', 'zaijian', 'xiexie'] },
+  { q: 'taNarQ', ok: ['taZaiSushe', 'taZaiCanting', 'buZhidao'], bad: ['nihao', 'yaoCha', 'jiayou', 'bukeqi', 'meiguanxi'] },
+  { q: 'wxySusheQ', ok: ['shiQingZuo'], bad: ['bukeqi', 'meiguanxi', 'jiayou', 'yaoCha', 'zaijian'] },
+  { q: 'zhidaoQ', ok: ['cantingErCeng', 'buZhidao'], bad: ['nihao', 'yaoCha', 'jiayou', 'zaijian', 'bukeqi'] },
+  { q: 'wxyNarQ', ok: ['taZaiSushe', 'taZaiCanting', 'buZhidao'], bad: ['nihao', 'yaoCha', 'jiayou', 'bukeqi', 'meiguanxi'] },
+  { q: 'zaiMaQ', ok: ['taZai', 'taBuZai'], bad: ['nihao', 'yaoCha', 'jiayou', 'bukeqi', 'zaijian'] },
+  { q: 'xiexie', ok: ['buxie', 'buyongxie', 'bukeqi'], bad: ['duibuqi', 'meiguanxi', 'jiayou', 'yaoCha', 'xiexie'] },
+  { q: 'duibuqi', ok: ['meiguanxi'], bad: ['bukeqi', 'buxie', 'xiexie', 'jiayou', 'yaoCha'] },
+  { q: 'laiWanLe', ok: ['meiguanxi'], bad: ['bukeqi', 'buxie', 'xiexie', 'jiayou', 'yaoCha'] },
+  { q: 'zaijian', ok: ['zaijian'], bad: ['duibuqi', 'nihao', 'yaoCha', 'wxyNarQ', 'bukeqi'] },
+  { q: 'qingZuo', ok: ['xiexie'], bad: ['bukeqi', 'meiguanxi', 'duibuqi', 'zaijian', 'yaoCha'] },
   { q: 'niGuixing', ok: ['xingMa', 'xingWang', 'xingLin'], bad: ['nihao', 'yaoCha', 'hanyuXs', 'jiayou', 'qingJin'] },
   { q: 'niXsQ', ok: ['hanyuXs', 'buXs'], bad: ['nihao', 'yaoCha', 'henMang', 'jiayou', 'qingJin'] },
   { q: 'gxRenshi', ok: ['yeGxRenshi'], bad: ['qingJin', 'jinlaiQ', 'buxing', 'taJizhe', 'keyiQ'] },
@@ -655,6 +749,7 @@ const REPLIES = [
 // Completar la frase: para cada palabra que puede faltar, opciones que NUNCA forman una frase correcta
 // (por eso 很 no tiene 不/也/都 ni 也 tiene 们: 我不忙, 我都好 o 我们很好 también serían válidas)
 const BLANK_WRONG = {
+  '在': ['吗', '呢', '很', '们'], '了': ['很', '都', '们', '也'],
   '吗': ['也', '很', '都', '们'], '呢': ['吗', '很', '都', '们'], '也': ['吗', '呢', '喝', '男'],
   '很': ['吗', '呢', '们', '男'], '都': ['吗', '呢', '喝', '忙'], '不': ['吗', '呢', '男', '口'],
   '忙': ['吗', '呢', '们', '都'], '好': ['吗', '呢', '们', '都'], '要': ['吗', '呢', '忙', '大'],
@@ -805,7 +900,8 @@ function toneWhy(picked, right) {
 // Más pares parecidos (en los dos sentidos): caracteres nuevos de la lección 4
 [['日', '月'], ['日', '白'], ['日', '田'], ['百', '白'], ['口', '田'], ['大', '小'], ['水', '小'], ['心', '小'], ['只', '口'], ['言', '请'],
  ['号', '好'], ['号', '月'], ['天', '大'], ['星期', '生日'], ['非常', '超级'], ['学生', '学院'], ['大学', '学院'], ['医院', '医生'], ['学习', '学生'],
- ['语言', '外语'], ['什么', '谁'], ['的', '都'], ['加拿大', '加油'], ['加拿大', '美国']].forEach(([a, b]) => {
+ ['语言', '外语'], ['什么', '谁'], ['的', '都'], ['在', '再'], ['这儿', '那儿'], ['那儿', '哪儿'], ['知道', '认识'],
+ ['没关系', '不客气'], ['小姐', '姐姐'], ['坐', '在'], ['饭', '餐厅'], ['晚', '好'], ['用', '月'], ['加拿大', '加油'], ['加拿大', '美国']].forEach(([a, b]) => {
   if (!(CONFUSABLE[a] || (CONFUSABLE[a] = [])).includes(b)) CONFUSABLE[a].push(b);
   if (!(CONFUSABLE[b] || (CONFUSABLE[b] = [])).includes(a)) CONFUSABLE[b].push(a);
 });
@@ -827,6 +923,15 @@ const HINTS = {};
  ['学生', '学院', '学生 = estudiante · 学院 = instituto, escuela'],
  ['大学', '学院', '大学 = universidad · 学院 = instituto, escuela'],
  ['医院', '医生', '医院 = hospital · 医生 = médico'],
+ ['在', '再', 'Suenan igual (zài): 在 = estar (en un sitio) · 再 = otra vez (再见)'],
+ ['那儿', '哪儿', 'nàr (4.º tono) = allí · nǎr (3.er tono) = ¿dónde?'],
+ ['这儿', '那儿', '这儿 = aquí (cerca) · 那儿 = allí (lejos)'],
+ ['知道', '认识', '知道 = saber (algo) · 认识 = conocer (a alguien)'],
+ ['没关系', '不客气', '没关系 = no pasa nada (se contesta a «perdón») · 不客气 = de nada (se contesta a «gracias»)'],
+ ['对不起', '谢谢', '对不起 = perdón · 谢谢 = gracias'],
+ ['小姐', '姐姐', '小姐 = señorita · 姐姐 = hermana mayor'],
+ ['坐', '在', '坐 = sentarse · 在 = estar en'],
+ ['小', '小心', '小 = pequeño · 小心 = ¡cuidado! (literalmente «corazón pequeño»)'],
  ['加拿大', '加油', '加拿大 = Canadá · 加油 = ¡ánimo!'],
  ['汉语', '韩语', 'Hànyǔ (4.º tono) = chino · Hányǔ (2.º tono) = coreano'],
  ['这', '那', '这 zhè = este (cerca) · 那 nà = ese (lejos)'],
@@ -977,7 +1082,7 @@ const Speech = (() => {
   }
   if (ok) { load(); speechSynthesis.addEventListener ? speechSynthesis.addEventListener('voiceschanged', load) : (speechSynthesis.onvoiceschanged = load); }
   function say(text, rate = 0.78) {
-    if (!ok || !text) return;
+    if (!ok || !text || !audioOn) return;   // audio apagado en el menú: sin voz
     if (!unlocked) { pending = [text, rate]; return; }
     try { speechSynthesis.cancel(); } catch (e) {}
     // Un nombre en letras latinas al principio ("Lorea，你好吗？") se lee con voz castellana y el resto en chino
@@ -1695,7 +1800,7 @@ const UI = {
     $('#meta').innerHTML = meta; $('#chat').innerHTML = chat;
     $('#seal').textContent = seal; $('#chip-text').textContent = chip;
     const t = $('#title'); t.textContent = title; t.classList.toggle('number', number); t.classList.toggle('long', long);
-    $('#sub').textContent = sub; $('#card').classList.toggle('has-speaker', speaker);
+    $('#sub').textContent = sub; $('#card').classList.toggle('has-speaker', speaker && audioOn);
     gsap.fromTo('#chip', { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: .6, ease: 'expo.out' });
     gsap.fromTo('#card', { opacity: 0, y: -16, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: .8, ease: 'expo.out', delay: .04 });
     gsap.fromTo('#card-in > *', { opacity: 0, y: 12, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .7, stagger: .07, delay: .12, ease: 'expo.out' });
@@ -1777,6 +1882,7 @@ async function resolve(ok, ans, info = {}) {
   if (!info.noMem) Mem.record(memKey(ans), ok);
   if (!ok && !info.noEcho) Echo.push(ans, lastMode);
   if (ok) { if (!info.quiet) { sfx.correct(); haptic(14); } await sleep(info.quiet ? 0 : 1300); }   // quiet: sin «acierto» (读 no tiene respuesta)   // sin cartel de 很好/对 (distraía): el verde lo pone el halo de la pieza
+  else if (info.noReveal) await sleep(50);   // la ronda ya ha enseñado su repaso (Parejas)
   else { haptic([30, 50, 30]); flashBg(false); await sleep(550); Speech.say(ans.chino, R && R.speakRate); await UI.reveal(ans, info); }
   if (round !== R || R.exiting) return;   // p. ej. se ha cambiado de tema mientras tanto
   await transitionOut();
@@ -1804,7 +1910,7 @@ const MODES = {
   tiles:   { create: () => roundTiles() },
   orbit:   { create: () => roundOrbit() },
   numbers: { create: () => roundNumbers() },
-  listen:  { create: () => roundListen(), ok: () => Speech.ok && Speech.unlocked && !Speech.knownNoZh() },
+  listen:  { create: () => roundListen(), ok: () => audioOn && Speech.ok && Speech.unlocked && !Speech.knownNoZh() },
   pyChar:  { create: () => roundTiles(true) },
   pyNum:   { create: () => roundPlaques() },
   meaning: { create: () => roundMeaning() },
@@ -1818,7 +1924,7 @@ const MODES = {
   date:    { create: () => roundNumbers({ date: pick(['month', 'day', 'day', 'week', 'week']), audio: MODES.listen.ok() && Math.random() < .3 }) },
   dictation: { create: () => { const e = Echo.peek('n'), both = numsIn() && pagesIn();
                  return roundNumbers({ audio: true, page: e ? !!e.ans.page : both ? Math.random() < .4 : pagesIn() }); },
-               ok: () => Speech.ok && Speech.unlocked && !Speech.knownNoZh() },
+               ok: () => audioOn && Speech.ok && Speech.unlocked && !Speech.knownNoZh() },
 };
 // Qué modos pueden repasar cada tipo de fallo (v: palabra, p: frase, n: número, np: página)
 const ECHO_MODES = { v: ['tiles', 'pyChar', 'meaning', 'orbit', 'listen', 'pairs'], p: ['dialog', 'order'], n: ['numbers', 'pyNum', 'dictation'], np: ['page', 'dictation'] };
@@ -1842,8 +1948,8 @@ const EXERCISES = ['mix', 'words', 'talk'];
 // vocab: caracteres separados por espacios (o una función); phrases: ids de PHRASES. nums/pages: hay números 0-100 / 第…页.
 const THEMES = {
   hola:    { seal: '好', name: 'Saludar', short: 'Saludar', desc: '你好 · 你好吗 · 您好',
-             vocab: '你 好 很 我 也 不 吗 呢 您 高兴 非常 超级 加油',
-             phrases: 'nihao ma ne ye bu ninhao gaoxing buGaoxing feichangHao feichangBuHao chaojiHao jiayou feichangGx' },
+             vocab: '你 好 很 我 也 不 吗 呢 您 高兴 非常 超级 加油 小心 快乐',
+             phrases: 'nihao ma ne ye bu ninhao gaoxing buGaoxing feichangHao feichangBuHao chaojiHao jiayou feichangGx xiaoxin woKuaile' },
   mang:    { seal: '忙', name: 'Estar ocupado', short: 'Ocupado', desc: '你忙吗 · 我很忙',
              vocab: '忙 很 不 也 吗 呢 都 我 你 他 她 我们 你们 他们 她们 爸爸 妈妈 男朋友',
              phrases: 'mangQ henMang buMang yeMang yeBuMang mangNe buMangNe fumuQ tamenHao womenHao babaQ mamaQ babaMang mamaMang taMang taBuMang ta2Mang ta2BuMang npyNe chaojiMang xqtMang' },
@@ -1851,27 +1957,33 @@ const THEMES = {
   beber:   { seal: '喝', name: 'Bebidas', short: 'Bebidas', desc: '你要咖啡吗 · 茶 · 水',
              vocab: '要 喝 咖啡 牛奶 茶 水 果汁 可乐 酒 红酒 白酒 啤酒 苹果酒 葡萄汁 什么',
              phrases: 'yaoQ heQ yao yaoHe yeYao douHe chaQ yaoCha yaoShui yeShui piJiu keyiQ heShenme zheShenmeQ zheCha zheKafei zhiYao qingHe' },
-  fecha:   { seal: '月', name: 'Fechas', short: 'Fechas', desc: '星期一 · 一月一日', vocab: '月 日 号 星期 天', phrases: 'xqtMang shengri', dates: true },
+  fecha:   { seal: '月', name: 'Fechas', short: 'Fechas', desc: '星期一 · 一月一日', vocab: '月 日 号 星期 天 生日 快乐 祝 歌', phrases: 'xqtMang shengri zhuShengri shengriGe', dates: true },
   pais:    { seal: '国', name: 'Países', short: 'Países', desc: '你是哪国人 · 汉语 · 英语',
              vocab: '国 哪 是 中国 中国人 西班牙 巴斯克 法国 葡萄牙 英国 德国 意大利 美国 日本 韩国 汉语 中文 外语 西班牙语 西班牙文 巴斯克语 巴斯克文 法语 法文 英语 德语 韩语 葡萄牙语 意大利语 日语 加拿大',
              phrases: 'naguoQ naguoQ2 niNaguoQ taZgr taZgr2 taXby zgrQ buZgr woXby woBsk douZgr faguoQ faguo buFaguo riben meiguo jianada dawei' },
   quien:   { seal: '谁', name: '¿Quién es?', short: '¿Quién es?', desc: '这是谁 · familia',
-             vocab: '谁 这 那 是 爸爸 妈妈 哥哥 弟弟 奶奶 外婆 朋友 男朋友 男 女 人 老师 医生 记者 先生 他 她 高 的 医院',
-             phrases: 'sheiQ laoshi yeLaoshiQ buLaoshi taSheiQ taDidi taPengyou zheSheiQ zheGege zhePengyou nainaiQ waipo yisheng waiyuLs taJizhe taGao mamaPy yiyuan gegeDaxue laoshiZgr pengyouJiao shouDa xiaoDidi' },
+             vocab: '谁 这 那 是 爸爸 妈妈 哥哥 弟弟 奶奶 外婆 朋友 男朋友 男 女 人 老师 医生 记者 先生 他 她 高 的 医院 小姐 姐姐',
+             phrases: 'sheiQ laoshi yeLaoshiQ buLaoshi taSheiQ taDidi taPengyou zheSheiQ zheGege zhePengyou nainaiQ waipo yisheng waiyuLs taJizhe taGao mamaPy yiyuan gegeDaxue laoshiZgr pengyouJiao shouDa xiaoDidi dingXiaojie jiejie' },
   xue:     { seal: '学', name: 'Estudiar', short: 'Estudiar', desc: '学习 · 大学 · 学生',
              vocab: '学习 学生 学院 大学 语言 什么 汉语 英语 外语 老师 的', phrases: 'xuexiQ xuexiHanyu xueyuanXs daxueLs niXuexiQ woXuexi dawei taXuexiQ xueYingyu buXueYingyu gegeDaxue yuyanLaoshi zhiXuexi niXsQ hanyuXs buXs' },
   nombre:  { seal: '姓', name: 'Presentarse', short: 'Presentarse', desc: '您贵姓 · 认识你',
              vocab: '姓 贵姓 叫 请问 问 先生 认识 高兴 王 林 您 我 你 很 岁 马', phrases: 'guixingQ xingWang xingLin renshi renshiYe dingXs renshiNimen pengyouJiao niGuixing xingMa shiSui ershiwuSui gegeSui gxRenshi yeGxRenshi' },
   permiso: { seal: '请', name: 'Pedir permiso', short: 'Permiso', desc: '可以进来吗 · 请进',
              vocab: '可以 进来 进 来 请 行 不行 可 不 吗 喝 咖啡', phrases: 'jinlaiQ qingJin keyiQ keyi buxing xing' },
+  donde:   { seal: '在', name: '¿Dónde está?', short: '¿Dónde?', desc: '餐厅在哪儿 · 二层',
+             vocab: '在 哪儿 哪里 哪边 这儿 这里 这边 那儿 那里 那边 餐厅 餐馆 饭馆 饭店 饭 店 宿舍 层 坐 〇',
+             phrases: 'cantingNarQ cantingErCeng susheYiCeng wxyNarQ taZaiSushe taZaiCanting songHua woZaiZg babaYiyuan canguanZher fandianNar zaiMaQ taZai taBuZai wxySusheQ qingZuo zhidaoQ shiQingZuo taNarQ xiaojieCtQ zai204 womenZher' },
+  gracias: { seal: '谢', name: 'Gracias y perdón', short: 'Gracias', desc: '谢谢 · 对不起 · 再见',
+             vocab: '谢谢 不谢 不用谢 不客气 对不起 没关系 再见 再 见 知道 不用 用 晚 了',
+             phrases: 'xiexie buxie buyongxie bukeqi duibuqi meiguanxi laiWanLe zaijian buZhidao heLeKafei haoLe buyong meiguanxiZj' },
   chars:   { seal: '字', name: 'Caracteres', short: 'Caracteres', desc: '丁 刀 匕 贝 玉…', vocab: v => !!v.c },
 };
 for (const t of Object.values(THEMES)) for (const f of ['vocab', 'phrases']) {
   if (typeof t[f] === 'string') { const set = new Set(t[f].split(' ')); t[f + 'Set'] = set; t[f] = f === 'vocab' ? v => set.has(v.chino) : P => set.has(P.id); }
   else if (!t[f]) t[f] = () => false;
 }
-const LESSON_KEYS = ['all', '1', '2', '3', '4'], CONTENTS = [...LESSON_KEYS, ...Object.keys(THEMES)];
-const LESSON_SEAL = { all: '全', 1: '一', 2: '二', 3: '三', 4: '四' };
+const LESSON_KEYS = ['all', '1', '2', '3', '4', '5'], CONTENTS = [...LESSON_KEYS, ...Object.keys(THEMES)];
+const LESSON_SEAL = { all: '全', 1: '一', 2: '二', 3: '三', 4: '四', 5: '五' };
 const contentInfo = k => THEMES[k] || (k === 'all' ? { seal: '全', name: 'Todo', short: 'Todo' } : { seal: LESSON_SEAL[k], name: 'Lección ' + k, short: 'Lección ' + k });
 const QS = new URLSearchParams(location.search), LS = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 // Los antiguos temas «Números» y «Caracteres» ahora son contenido (temática) con el ejercicio «Palabras»
@@ -1889,8 +2001,11 @@ let contentKey = [QS.get('content'), QS.get('lesson')].find(k => CONTENTS.includ
   || [LS('content'), LS('lesson')].find(k => CONTENTS.includes(k)) || 'all';
 // Pinyin de ayuda (bajo las fichas, en los diálogos…). Sin él se aprende a leer los caracteres; las respuestas lo siguen mostrando.
 let pyOn = QS.get('pinyin') === '0' ? false : LS('pinyin') !== '0';
+// Audio (voz en chino y ejercicios de oído): se apaga sin auriculares o si el móvil no tiene voz china
+let audioOn = QS.get('audio') === '0' ? false : LS('audio') !== '0';
+document.body.classList.toggle('noaudio', !audioOn);
 function saveCfg() {
-  try { localStorage.setItem('topic', topicKey); localStorage.setItem('ex', exKey); localStorage.setItem('content', contentKey); localStorage.setItem('pinyin', pyOn ? '1' : '0'); } catch (e) {}
+  try { localStorage.setItem('topic', topicKey); localStorage.setItem('ex', exKey); localStorage.setItem('content', contentKey); localStorage.setItem('pinyin', pyOn ? '1' : '0'); localStorage.setItem('audio', audioOn ? '1' : '0'); } catch (e) {}
 }
 const theme = () => THEMES[contentKey];
 const vocabIn = v => contentKey === 'all' || (theme() ? theme().vocab(v) : String(v.l || 1) === contentKey);
@@ -2527,7 +2642,7 @@ function roundOrder() {
   // Órdenes válidos: el de la frase y, si hay «A、B» (爸爸、妈妈), también «B、A»
   const valid = [seq, ...(P.alts || [])], ti = P.t.findIndex(x => x.c === '、');   // alts: otros órdenes válidos (很高兴认识你)
   if (ti > 0) { const w = orderWords({ t: P.t.slice(0, ti) }).length - 1, alt = seq.slice(); [alt[w], alt[w + 1]] = [alt[w + 1], alt[w]]; valid.push(alt); }
-  const audio = Speech.ok && Speech.unlocked && !Speech.knownNoZh() && Math.random() < .25;   // variante difícil: solo de oído
+  const audio = audioOn && Speech.ok && Speech.unlocked && !Speech.knownNoZh() && Math.random() < .25;   // variante difícil: solo de oído
   const sounds = new Set(seq.map(w => vocabOf(w) && vocabOf(w).pinyin).filter(Boolean));
   const trap = pick(ORDER_TRAPS.filter(c => !seq.includes(c) && !(audio && sounds.has(vocabOf(c) && vocabOf(c).pinyin))));   // de oído, 他/她 suenan igual
   if (audio) {
@@ -2927,6 +3042,32 @@ function roundPairs() {
     gsap.to(C.userData.float.position, { z: on ? .5 : 0, duration: .35, ease: on ? 'back.out(2.5)' : 'power2.out' });
     const m = C.userData.faceMat; gsap.to(m.emissive, { r: on ? 1 : 0, g: on ? .6 : 0, b: on ? .25 : 0, duration: .25 }); m.emissiveIntensity = on ? 1.4 : 1;
   };
+  // Al acertar una pareja: su significado, un momento, en el centro
+  let toast = null;
+  const rowHTML = ans => `<b>${ans.num != null ? ans.num + ' · ' : ''}${ans.chino}</b><span>${pyHTML(ans.pinyin)}</span><em>${ans.espanol}</em>`;
+  const showMeaning = ans => {
+    if (toast) toast.remove();
+    const t = toast = document.createElement('div'); t.className = 'ptoast'; t.innerHTML = rowHTML(ans);
+    t.style.top = (($('#card').getBoundingClientRect().bottom + innerHeight) / 2) + 'px'; document.body.appendChild(t);
+    gsap.fromTo(t, { opacity: 0, y: 10, xPercent: -50, yPercent: -50 }, { opacity: 1, y: 0, duration: .35, ease: 'back.out(2)' });
+    gsap.to(t, { opacity: 0, y: -12, duration: .4, delay: 1.9, ease: 'power2.in', onComplete: () => t.remove() });
+  };
+  // Al fallar: no se pasa de ronda sin más; se enseñan las cuatro parejas con su significado hasta tocar «Siguiente»
+  const done = new Set();
+  function review(a, C) {
+    const fail = new Set([a.userData.pid, C.userData.pid]);
+    const panel = document.createElement('div'); panel.className = 'prev';
+    panel.innerHTML = `<div class="pr-head">Has unido <b>${cardText(a.userData.ans, a.userData.side ? pairs[a.userData.pid].r : pairs[a.userData.pid].l)}</b> con <b>${cardText(C.userData.ans, C.userData.side ? pairs[C.userData.pid].r : pairs[C.userData.pid].l)}</b>, y no van juntas. Las parejas eran:</div>`
+      + pairs.map((p, i) => `<div class="pr-row ${done.has(i) ? 'ok' : fail.has(i) ? 'bad' : ''}"><i>${done.has(i) ? '✓' : fail.has(i) ? '✗' : '·'}</i>${rowHTML(p.ans)}</div>`).join('')
+      + `<button class="rd-next">Siguiente</button>`;
+    panel.addEventListener('pointerdown', e => e.stopPropagation());
+    document.body.appendChild(panel);
+    panel.style.top = ($('#card').getBoundingClientRect().bottom + 14) + 'px';
+    gsap.fromTo(panel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .5, ease: 'expo.out' });
+    cards.forEach((x, k) => { if (!x.userData.matched) gsap.to(x.scale, { x: 0, y: 0, z: 0, duration: .45, delay: .1 + k * .03, ease: 'back.in(2)' }); });
+    panel.querySelector('.rd-next').addEventListener('click', e => { e.stopPropagation(); sfx.tap(); resolve(false, a.userData.ans, { noReveal: true }); });
+  }
+  R.onExit = () => { if (toast) toast.remove(); document.querySelectorAll('.prev').forEach(el => gsap.to(el, { opacity: 0, y: -20, duration: .35, ease: 'power2.in', onComplete: () => el.remove() })); };
   function tap(C) {
     if (state.locked || C.userData.matched) return;
     sfx.tap();
@@ -2936,11 +3077,12 @@ function roundPairs() {
     if (a.userData.pid !== C.userData.pid) {
       state.locked = true;
       rejectTile(C); rejectTile(a);   // la pareja elegida, en rojo
-      resolve(false, a.userData.ans);
+      haptic([30, 50, 30]); flashBg(false);
+      setTimeout(() => { if (!R.exiting) review(a, C); }, 750);
       return;
     }
     // Pareja correcta: se juntan en el centro, chispas y desaparecen
-    const ans = C.userData.ans; left--; Mem.record(memKey(ans), true);
+    const ans = C.userData.ans; left--; Mem.record(memKey(ans), true); done.add(C.userData.pid); showMeaning(ans);
     [a, C].forEach(x => { x.userData.matched = true; R.pick.splice(R.pick.indexOf(x), 1); gsap.killTweensOf(x.position); gsap.killTweensOf(x.rotation); glowFace(x, 2.5); });
     Speech.say(ans.chino, .85); haptic(10);
     const mid = a.position.clone().add(C.position).multiplyScalar(.5); mid.z = .8;
@@ -2954,7 +3096,7 @@ function roundPairs() {
     if (!left) {
       state.locked = true;
       setTimeout(() => { if (!R.exiting) celebrate(new THREE.Vector3(0, area().cy + world.position.y, .5)); }, 900);
-      setTimeout(() => resolve(true, ans, { noMem: true }), 700);
+      setTimeout(() => resolve(true, ans, { noMem: true }), 1500);   // tiempo para leer el significado de la última
     }
   }
   return R;
@@ -3038,6 +3180,7 @@ function paintMenu() {
     `<div class="themes">${Object.entries(THEMES).map(([k, t]) => `<button class="theme${on(k === contentKey)}" data-c="${k}"${dis(!contentOk(k))}>` +
       `<span class="seal">${t.seal}</span><div><b>${t.name}</b><em>${t.desc}</em></div></button>`).join('')}</div>` +
     `<button class="pyt${on(pyOn)}" data-p="1"><div><b>Pinyin de ayuda</b><em>${pyOn ? 'Bajo las fichas y en los diálogos' : 'Oculto: aprende a leer los caracteres (las respuestas lo siguen mostrando)'}</em></div><i class="sw"></i></button>` +
+    `<button class="pyt${on(audioOn)}" data-a="1"><div><b>Audio</b><em>${audioOn ? 'Voz en chino y ejercicios de escuchar' : 'Apagado: sin voz ni ejercicios de oído (sin auriculares o si no suena)'}</em></div><i class="sw"></i></button>` +
     `<div class="lesson-h" style="margin-top:14px">Escritura</div>` +
     `<button class="topic wr${on(topicKey === 'write')}" data-w="1"><span class="brush"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M21.2 2.8c.5.5.5 1.2 0 1.7l-7.9 7.9-1.7-1.7 7.9-7.9c.5-.5 1.2-.5 1.7 0z"/><path d="M10.6 11.6l1.8 1.8-.6.6-1.8-1.8z" opacity=".75"/><path d="M9.3 12.4c1.5-.2 2.6 1 2.3 2.4-.6 3-3.8 5.7-8.6 6.4.6-4.9 3.3-8.3 6.3-8.8z"/></svg></span>` +
       `<div><b>Practicar la escritura</b><span>Orden de los trazos con el dedo · todos los caracteres</span></div></button>` +
@@ -3076,6 +3219,7 @@ $('#topics').addEventListener('click', e => {
   if (b.dataset.w) { if (topicKey !== 'write') { topicKey = 'write'; menuDirty = true; saveCfg(); paintTopicBtn(); } return openTopics(false); }
   if (b.dataset.c) { contentKey = b.dataset.c; topicKey = exKey; }
   else if (b.dataset.p) pyOn = !pyOn;
+  else if (b.dataset.a) { audioOn = !audioOn; document.body.classList.toggle('noaudio', !audioOn); if (!audioOn) try { speechSynthesis.cancel(); } catch (e) {} }
   if (topicKey !== 'write' && !modesFor(topicKey, contentKey).length) topicKey = exKey = 'mix';
   menuDirty = true; saveCfg(); paintTopicBtn(); paintMenu();
 });
