@@ -414,8 +414,8 @@ const VOCAB = [
   { espanol: "Extremadamente", chino: "非常", pinyin: "fēicháng", l: 4 }, { espanol: "Súper (coloquial)", chino: "超级", pinyin: "chāojí", l: 4 },
   { espanol: "¡Ánimo!", chino: "加油", pinyin: "jiāyóu", l: 4 },
   { espanol: "Semana", chino: "星期", pinyin: "xīngqī", l: 4 }, { espanol: "Número; día (del mes)", chino: "号", pinyin: "hào", l: 4 },
-  { espanol: "Cielo; día", chino: "天", pinyin: "tiān", l: 4 },
-  { espanol: "¿Qué?", chino: "什么", pinyin: "shénme", l: 4 }, { espanol: "Estudiar, aprender", chino: "学习", pinyin: "xuéxí", l: 4 },
+  { espanol: "Día; cielo", chino: "天", pinyin: "tiān", l: 4 },
+  { espanol: "¿Qué?", chino: "什么", pinyin: "shénme", l: 4 }, { espanol: "Estudiar, aprender", chino: "学习", pinyin: "xuéxí", l: 4, syn: 'xue' },
   { espanol: "Estudiante", chino: "学生", pinyin: "xuésheng", l: 4 }, { espanol: "Idioma, lengua", chino: "语言", pinyin: "yǔyán", l: 4 },
   { espanol: "Instituto, escuela", chino: "学院", pinyin: "xuéyuàn", l: 4 }, { espanol: "Universidad", chino: "大学", pinyin: "dàxué", l: 4 },
   { espanol: "Hospital", chino: "医院", pinyin: "yīyuàn", l: 4 }, { espanol: "Partícula «de» (posesión)", chino: "的", pinyin: "de", l: 4 },
@@ -438,7 +438,7 @@ const VOCAB = [
   { espanol: "Gracias, dar las gracias", chino: "谢谢", pinyin: "xièxie", l: 5 },
   { espanol: "De nada", chino: "不谢", pinyin: "búxiè", l: 5, syn: 'denada' }, { espanol: "De nada", chino: "不用谢", pinyin: "búyòng xiè", l: 5, syn: 'denada' },
   { espanol: "De nada", chino: "不客气", pinyin: "bú kèqi", l: 5, syn: 'denada' },
-  { espanol: "Lo siento, perdón", chino: "对不起", pinyin: "duìbuqǐ", l: 5 }, { espanol: "No importa, da igual", chino: "没关系", pinyin: "méi guānxi", l: 5 },
+  { espanol: "Lo siento, perdón", chino: "对不起", pinyin: "duìbuqǐ", l: 5, syn: 'sorry' }, { espanol: "No importa, da igual", chino: "没关系", pinyin: "méi guānxi", l: 5 },
   { espanol: "Saber", chino: "知道", pinyin: "zhīdào", l: 5 }, { espanol: "¡Hasta luego!, adiós", chino: "再见", pinyin: "zàijiàn", l: 5 },
   { espanol: "Otra vez", chino: "再", pinyin: "zài", l: 5, syn: 'otra' }, { espanol: "Ver", chino: "见", pinyin: "jiàn", l: 5 },
   { espanol: "Señorita, chica joven", chino: "小姐", pinyin: "xiǎojiě", l: 5 }, { espanol: "Hermana mayor", chino: "姐姐", pinyin: "jiějie", l: 5 },
@@ -446,19 +446,44 @@ const VOCAB = [
   { espanol: "No necesitar, no hace falta", chino: "不用", pinyin: "búyòng", l: 5 }, { espanol: "Usar", chino: "用", pinyin: "yòng", l: 5 },
   { espanol: "Tarde (llegar tarde)", chino: "晚", pinyin: "wǎn", l: 5 },
   { espanol: "Partícula: ya está hecho / cambio", chino: "了", pinyin: "le", l: 5 },
+  // Lección 5 · extras de clase (no salen en el libro)
+  { espanol: "Asia", chino: "亚洲", pinyin: "Yàzhōu", l: 5 }, { espanol: "Asiático (persona)", chino: "亚洲人", pinyin: "Yàzhōurén", l: 5 },
+  { espanol: "Europa", chino: "欧洲", pinyin: "Ōuzhōu", l: 5 }, { espanol: "Europeo (persona)", chino: "欧洲人", pinyin: "Ōuzhōurén", l: 5 },
+  { espanol: "Baño, aseo", chino: "厕所", pinyin: "cèsuǒ", l: 5, syn: 'wc' }, { espanol: "Baño, aseo (más formal)", chino: "洗手间", pinyin: "xǐshǒujiān", l: 5, syn: 'wc' },
+  { espanol: "Aula", chino: "教室", pinyin: "jiàoshì", l: 5 }, { espanol: "Buscar", chino: "找", pinyin: "zhǎo", l: 5 },
+  { espanol: "Hijo", chino: "儿子", pinyin: "érzi", l: 5 }, { espanol: "Hija", chino: "女儿", pinyin: "nǚ'ér", l: 5 },
+  { espanol: "Niño; hijo o hija", chino: "儿", pinyin: "ér", l: 5 },
+  { espanol: "Frío", chino: "冷", pinyin: "lěng", l: 5 }, { espanol: "Calor; caliente", chino: "热", pinyin: "rè", l: 5 },
+  { espanol: "Estudiar, aprender", chino: "学", pinyin: "xué", l: 5, syn: 'xue' },
+  // Lección 6 (l: 6): 我们去游泳，好吗 · hacer planes · el tiempo
+  { espanol: "Ir", chino: "去", pinyin: "qù", l: 6 }, { espanol: "Nadar", chino: "游泳", pinyin: "yóuyǒng", l: 6 },
+  { espanol: "Ayer", chino: "昨天", pinyin: "zuótiān", l: 6 }, { espanol: "Hoy", chino: "今天", pinyin: "jīntiān", l: 6 },
+  { espanol: "Mañana (el día de)", chino: "明天", pinyin: "míngtiān", l: 6 },
+  { espanol: "Ópera de Pekín", chino: "京剧", pinyin: "jīngjù", l: 6 }, { espanol: "¿Qué tal?", chino: "怎么样", pinyin: "zěnmeyàng", l: 6 },
+  { espanol: "Interesante", chino: "有意思", pinyin: "yǒu yìsi", l: 6 }, { espanol: "El tiempo (que hace)", chino: "天气", pinyin: "tiānqì", l: 6 },
+  { espanol: "Demasiado", chino: "太", pinyin: "tài", l: 6 }, { espanol: "Momento (什么时候 = ¿cuándo?)", chino: "时候", pinyin: "shíhou", l: 6 },
+  { espanol: "¿Cuándo?", chino: "什么时候", pinyin: "shénme shíhou", l: 6 }, { espanol: "Ahora", chino: "现在", pinyin: "xiànzài", l: 6 },
+  { espanol: "Tener", chino: "有", pinyin: "yǒu", l: 6 }, { espanol: "No tener (nunca 不有)", chino: "没有", pinyin: "méiyǒu", l: 6 },
+  { espanol: "Tiempo (libre, disponible)", chino: "时间", pinyin: "shíjiān", l: 6 }, { espanol: "Hablar, decir", chino: "说", pinyin: "shuō", l: 6 },
+  { espanol: "Vez (número de veces)", chino: "遍", pinyin: "biàn", l: 6 }, { espanol: "Jugar a la pelota", chino: "打球", pinyin: "dǎ qiú", l: 6 },
+  { espanol: "Jugar (golpear)", chino: "打", pinyin: "dǎ", l: 6 }, { espanol: "Pelota", chino: "球", pinyin: "qiú", l: 6 },
+  { espanol: "Lo siento (más formal)", chino: "抱歉", pinyin: "bàoqiàn", l: 6, syn: 'sorry' }, { espanol: "Me temo que; quizás", chino: "恐怕", pinyin: "kǒngpà", l: 6 },
+  { espanol: "Hermana menor", chino: "妹妹", pinyin: "mèimei", l: 6 }, { espanol: "Llover", chino: "下雨", pinyin: "xià yǔ", l: 6 },
 ];
 VOCAB.find(v => v.chino === '老师').syn = 'prof';   // 老师 y 师 = «Profesor»
 // Caracteres que se aprenden a ESCRIBIR en clase (tema «Caracteres»); el resto es vocabulario
 const WRITE_CHARS = ['力', '门', '也', '马', '木', '林', '女', '火', '人', '丁', '刀', '又', '大', '口', '土', '尼', '不', '可', '吗', '呢', '妈妈', '哥哥',
   '匕', '中', '日', '贝', '玉', '矢', '生', '者', '老', '师', '医', '他', '她', '你', '那', '哪', '都', '国', '是', '王', '们',
-  '小', '心', '水', '月', '手', '田', '白', '只', '言', '您', '姓', '叫', '的'];
+  '小', '心', '水', '月', '手', '田', '白', '只', '言', '您', '姓', '叫', '的',
+  '儿', '见', '我', '在', '坐', '请', '问', '这', '进', '再', '好', '学', '用'];
 VOCAB.forEach(v => { if (WRITE_CHARS.includes(v.chino)) v.c = true; });
 // 写 Escritura: caracteres cuyo orden de trazos se practica, con la lección en que se aprendieron a ESCRIBIR.
 // Los trazos están en trazos/<carácter>.json (datos de Hanzi Writer, licencia en trazos/ARPHICPL.TXT).
-const WRITE_LESSONS = { 1: '力门也马女木火人林一二三四五六七八九十零百丁刀又大口土不可吗呢妈哥', 3: '匕中日贝王玉矢生者他她们你那哪都老师国医是', 4: '小心水月手田白只言认识语汉您朋友贵姓叫的' };
+const WRITE_LESSONS = { 1: '力门也马女木火人林一二三四五六七八九十零百丁刀又大口土不可吗呢妈哥', 3: '匕中日贝王玉矢生者他她们你那哪都老师国医是', 4: '小心水月手田白只言认识语汉您朋友贵姓叫的', 5: '儿子文见我青在坐请问这进再好学姐用' };
 const WRITE_EXTRA = { '妈': ['mā', 'Mamá (de 妈妈)'], '哥': ['gē', 'Hermano mayor (de 哥哥)'], '们': ['men', 'Plural de personas (我们, 他们)'],
   '认': ['rèn', 'Reconocer (de 认识)'], '识': ['shí', 'Saber, conocer (de 认识)'], '语': ['yǔ', 'Idioma (de 汉语)'],
-  '汉': ['hàn', 'Han, chino (de 汉语)'], '朋': ['péng', 'Amigo (de 朋友)'], '友': ['yǒu', 'Amigo (de 朋友)'], '贵': ['guì', 'Caro; noble (de 贵姓)'] };
+  '汉': ['hàn', 'Han, chino (de 汉语)'], '朋': ['péng', 'Amigo (de 朋友)'], '友': ['yǒu', 'Amigo (de 朋友)'], '子': ['zǐ', 'Hijo, niño (de 儿子)'], '文': ['wén', 'Lengua escrita, literatura (de 中文)'], '青': ['qīng', 'Azul, verde (el color de la naturaleza)'],
+  '姐': ['jiě', 'Hermana mayor (de 姐姐)'], '贵': ['guì', 'Caro; noble (de 贵姓)'] };
 const WRITE = Object.entries(WRITE_LESSONS).flatMap(([l, str]) => [...str].map(c => {
   const v = VOCAB.find(x => x.chino === c), x = WRITE_EXTRA[c];
   return { chino: c, pinyin: v ? v.pinyin : x[0], espanol: v ? v.espanol : x[1], l: +l };
@@ -676,6 +701,49 @@ const PHRASES = {
   womenZher:     { l: 5, t: [T('大为','Dàwéi'), T('，',','), T('我们','wǒmen'), T('在','zài'), T('这儿','zhèr'), T('。','.')], es: 'Dawei, estamos aquí.' },
   dingXiaojie:   { l: 5, t: [T('丁','Dīng'), T('小姐','xiǎojiě'), T('，',','), T('您','nín'), T('好','hǎo'), T('！','!')], es: '¡Hola, señorita Ding!' },
   jiejie:        { l: 5, t: [T('这','Zhè'), T('是','shì'), T('我','wǒ'), T('姐姐','jiějie'), T('。','.')], es: 'Esta es mi hermana mayor.' },
+  // Lección 5 · extras
+  yazhouren:     { l: 5, t: [T('他','Tā'), T('是','shì'), T('亚洲人','Yàzhōurén'), T('。','.')], es: 'Es asiático.' },
+  ouzhouren:     { l: 5, t: [T('我','Wǒ'), T('是','shì'), T('欧洲人','Ōuzhōurén'), T('。','.')], es: 'Soy europeo.' },
+  cesuoQ:        { l: 5, t: [T('请问','Qǐngwèn'), T('，',','), T('厕所','cèsuǒ'), T('在','zài'), T('哪儿','nǎr'), T('？','?')], es: 'Perdone, ¿dónde está el baño?' },
+  xishoujian:    { l: 5, t: [T('洗手间','Xǐshǒujiān'), T('在','zài'), T('那儿','nàr'), T('。','.')], es: 'El baño está allí.' },
+  zhaoLaoshi:    { l: 5, t: [T('我','Wǒ'), T('找','zhǎo'), T('王','Wáng'), T('老师','lǎoshī'), T('。','.')], es: 'Busco al profesor Wang.' },
+  zaiJiaoshi:    { l: 5, t: [T('他','Tā'), T('在','zài'), T('教室','jiàoshì'), T('。','.')], es: 'Está en el aula.' },
+  zheErzi:       { l: 5, t: [T('这','Zhè'), T('是','shì'), T('我','wǒ'), T('儿子','érzi'), T('。','.')], es: 'Este es mi hijo.' },
+  zheNver:       { l: 5, t: [T('这','Zhè'), T('是','shì'), T('我','wǒ'), T('女儿','nǚ\'ér'), T('。','.')], es: 'Esta es mi hija.' },
+  zaiXue:        { l: 5, t: [T('我们','Wǒmen'), T('在','zài'), T('学','xué'), T('汉语','Hànyǔ'), T('。','.')], es: 'Estamos estudiando chino (在 + verbo: está pasando).' },
+  xq2Jian:       { l: 5, t: [T('星期二','Xīngqī\'èr'), T('见','jiàn'), T('！','!')], es: '¡Hasta el martes!' },
+  // Lección 6 · diálogos del libro
+  jingjuQ:       { l: 6, t: [T('林娜','Lín Nà'), T('，',','), T('昨天','zuótiān'), T('的','de'), T('京剧','jīngjù'), T('怎么样','zěnmeyàng'), T('？','?')], es: 'Lin Na, ¿qué tal la ópera de Pekín de ayer?' },
+  youYisi:       { l: 6, t: [T('很','Hěn'), T('有意思','yǒu yìsi'), T('。','.')], es: 'Muy interesante.' },
+  tianqiHao:     { l: 6, t: [T('今天','Jīntiān'), T('天气','tiānqì'), T('很','hěn'), T('好','hǎo'), T('。','.')], es: 'Hoy hace muy buen tiempo.' },
+  youyongQ:      { l: 6, t: [T('我们','Wǒmen'), T('去','qù'), T('游泳','yóuyǒng'), T('，',','), T('好','hǎo'), T('吗','ma'), T('？','?')], es: '¿Vamos a nadar?' },
+  taiHaoLe:      { l: 6, t: [T('太','Tài'), T('好','hǎo'), T('了','le'), T('！','!')], es: '¡Genial!' },
+  shihouQ:       { l: 6, t: [T('什么时候','Shénme shíhou'), T('去','qù'), T('？','?')], es: '¿Cuándo vamos?' },
+  xianzaiQu:     { l: 6, t: [T('现在','Xiànzài'), T('去','qù'), T('，',','), T('可以','kěyǐ'), T('吗','ma'), T('？','?')], es: 'Vamos ahora, ¿puedes?' },
+  shijianQ:      { l: 6, t: [T('杨','Yáng'), T('老师','lǎoshī'), T('，',','), T('明天','míngtiān'), T('您','nín'), T('有','yǒu'), T('时间','shíjiān'), T('吗','ma'), T('？','?')], es: 'Profesor Yang, ¿tiene tiempo mañana?' },
+  zaiShuo:       { l: 6, t: [T('对不起','Duìbuqǐ'), T('，',','), T('请','qǐng'), T('再','zài'), T('说','shuō'), T('一遍','yí biàn'), T('。','.')], es: 'Perdone, ¿puede repetirlo, por favor?' },
+  daqiuQ:        { l: 6, t: [T('我们','Wǒmen'), T('去','qù'), T('打球','dǎ qiú'), T('，',','), T('好','hǎo'), T('吗','ma'), T('？','?')], es: '¿Vamos a jugar a la pelota?' },
+  baoqian:       { l: 6, t: [T('很','Hěn'), T('抱歉','bàoqiàn'), T('，',','), T('明天','míngtiān'), T('我','wǒ'), T('很','hěn'), T('忙','máng'), T('，',','), T('恐怕','kǒngpà'), T('不行','bù xíng'), T('。','.')], es: 'Lo siento mucho, mañana estoy muy ocupado; me temo que no puedo.' },
+  xiexieNimen:   { l: 6, t: [T('谢谢','Xièxie'), T('你们','nǐmen'), T('。','.')], es: 'Gracias (a vosotros).' },
+  // Lección 6 · inventadas con lo que ya se sabe
+  quZg:          { l: 6, t: [T('我','Wǒ'), T('去','qù'), T('中国','Zhōngguó'), T('。','.')], es: 'Voy a China.' },
+  quHeKafei:     { l: 6, t: [T('我们','Wǒmen'), T('去','qù'), T('喝','hē'), T('咖啡','kāfēi'), T('，',','), T('好','hǎo'), T('吗','ma'), T('？','?')], es: '¿Vamos a tomar un café?' },
+  zuotianXq:     { l: 6, t: [T('昨天','Zuótiān'), T('是','shì'), T('星期二','xīngqī\'èr'), T('。','.')], es: 'Ayer fue martes.' },
+  jintianXq:     { l: 6, t: [T('今天','Jīntiān'), T('是','shì'), T('星期三','xīngqīsān'), T('。','.')], es: 'Hoy es miércoles.' },
+  mingtianJian:  { l: 6, t: [T('明天','Míngtiān'), T('见','jiàn'), T('！','!')], es: '¡Hasta mañana!' },
+  hanyuZmyQ:     { l: 6, voc: true, t: [T('你','Nǐ'), T('的','de'), T('汉语','Hànyǔ'), T('怎么样','zěnmeyàng'), T('？','?')], es: '¿Qué tal tu chino?' },
+  buTaiHao:      { l: 6, t: [T('不','Bú'), T('太','tài'), T('好','hǎo'), T('。','.')], es: 'No muy bien.' },
+  tianqiQ:       { l: 6, t: [T('今天','Jīntiān'), T('天气','tiānqì'), T('怎么样','zěnmeyàng'), T('？','?')], es: '¿Qué tal el tiempo hoy?' },
+  jintianLeng:   { l: 6, t: [T('今天','Jīntiān'), T('很','hěn'), T('冷','lěng'), T('。','.')], es: 'Hoy hace mucho frío.' },
+  jintianRe:     { l: 6, t: [T('今天','Jīntiān'), T('很','hěn'), T('热','rè'), T('。','.')], es: 'Hoy hace mucho calor.' },
+  taiLeng:       { l: 6, t: [T('太','Tài'), T('冷','lěng'), T('了','le'), T('！','!')], es: '¡Hace demasiado frío!' },
+  meiShijian:    { l: 6, t: [T('我','Wǒ'), T('没有','méiyǒu'), T('时间','shíjiān'), T('。','.')], es: 'No tengo tiempo.' },
+  youMeimei:     { l: 6, t: [T('我','Wǒ'), T('有','yǒu'), T('妹妹','mèimei'), T('。','.')], es: 'Tengo una hermana pequeña.' },
+  xiayu:         { l: 6, t: [T('现在','Xiànzài'), T('在','zài'), T('下雨','xià yǔ'), T('。','.')], es: 'Ahora está lloviendo.' },
+  jtYouyong:     { l: 6, t: [T('今天','Jīntiān'), T('我们','wǒmen'), T('去','qù'), T('游泳','yóuyǒng'), T('。','.')], es: 'Hoy vamos a nadar (el «cuándo» delante).',
+                   alts: [['我们', '今天', '去', '游泳']] },
+  mtDaqiu:       { l: 6, t: [T('我们','Wǒmen'), T('明天','míngtiān'), T('去','qù'), T('打球','dǎ qiú'), T('。','.')], es: 'Mañana vamos a jugar a la pelota (el «quién» delante).',
+                   alts: [['明天', '我们', '去', '打球']] },
   buyong:        { l: 5, t: [T('不用','Búyòng'), T('。','.')], es: 'No hace falta.' },
   dingXs:   { l: 4, t: [T('丁','Dīng'), T('先生','xiānsheng'), T('，',','), T('您','nín'), T('好','hǎo'), T('！','!')], es: '¡Buenos días, señor Ding!' },
 };
@@ -713,13 +781,24 @@ const REPLIES = [
   { q: 'yaoShui', ok: ['yeShui'], bad: ['chaQ', 'ye', 'nihao', 'fumuQ', 'sheiQ'] },
   // Lección 3
   { q: 'taSheiQ', ok: ['taDidi', 'taPengyou'], bad: ['waipo', 'riben', 'nihao', 'yao', 'taSheiQ', 'mangQ'] },
-  { q: 'zheSheiQ', ok: ['zheGege', 'zhePengyou'], bad: ['naguoQ', 'nihao', 'yao', 'mangQ', 'zheSheiQ'] },
+  { q: 'zheSheiQ', ok: ['zheGege', 'zhePengyou', 'zheErzi', 'zheNver'], bad: ['naguoQ', 'nihao', 'yao', 'mangQ', 'zheSheiQ'] },
   { q: 'nainaiQ', ok: ['waipo'], bad: ['taDidi', 'nihao', 'yao', 'taZgr2', 'nainaiQ'] },
   { q: 'faguoQ', ok: ['faguo', 'buFaguo'], bad: ['riben', 'nihao', 'yao', 'sheiQ', 'faguoQ'] },
   // Lección 4
   { q: 'jinlaiQ', ok: ['qingJin'], bad: ['taJizhe', 'henMang', 'xingWang', 'yao', 'jinlaiQ'] },
   { q: 'guixingQ', ok: ['xingWang', 'xingLin'], bad: ['taJizhe', 'nihao', 'yao', 'keyi', 'qingJin'] },
   // Lección 5
+  { q: 'cesuoQ', ok: ['xishoujian', 'buZhidao'], bad: ['nihao', 'yaoCha', 'jiayou', 'bukeqi', 'zaijian'] },
+  // Lección 6
+  { q: 'jingjuQ', ok: ['youYisi'], bad: ['nihao', 'yaoCha', 'bukeqi', 'meiguanxi', 'zaijian'] },
+  { q: 'youyongQ', ok: ['taiHaoLe', 'baoqian'], bad: ['nihao', 'yaoCha', 'meiguanxi', 'zaijian', 'bukeqi'] },
+  { q: 'daqiuQ', ok: ['taiHaoLe', 'baoqian'], bad: ['nihao', 'yaoCha', 'meiguanxi', 'zaijian', 'bukeqi'] },
+  { q: 'quHeKafei', ok: ['taiHaoLe', 'baoqian'], bad: ['nihao', 'meiguanxi', 'zaijian', 'bukeqi', 'jintianLeng'] },
+  { q: 'shihouQ', ok: ['xianzaiQu'], bad: ['nihao', 'yaoCha', 'bukeqi', 'meiguanxi', 'xiexie'] },
+  { q: 'xianzaiQu', ok: ['keyi', 'buxing'], bad: ['nihao', 'yaoCha', 'bukeqi', 'meiguanxi', 'zaijian'] },
+  { q: 'shijianQ', ok: ['baoqian', 'meiShijian'], bad: ['nihao', 'yaoCha', 'bukeqi', 'meiguanxi', 'zaijian'] },
+  { q: 'tianqiQ', ok: ['tianqiHao', 'jintianLeng', 'jintianRe'], bad: ['nihao', 'yaoCha', 'bukeqi', 'meiguanxi', 'zaijian'] },
+  { q: 'hanyuZmyQ', ok: ['buTaiHao', 'youYisi'], bad: ['nihao', 'yaoCha', 'bukeqi', 'zaijian', 'jintianLeng'] },
   { q: 'cantingNarQ', ok: ['cantingErCeng', 'buZhidao'], bad: ['nihao', 'yaoCha', 'jiayou', 'zaijian', 'xiexie'] },
   { q: 'xiaojieCtQ', ok: ['zai204', 'cantingErCeng', 'buZhidao'], bad: ['nihao', 'yaoCha', 'jiayou', 'zaijian', 'xiexie'] },
   { q: 'taNarQ', ok: ['taZaiSushe', 'taZaiCanting', 'buZhidao'], bad: ['nihao', 'yaoCha', 'jiayou', 'bukeqi', 'meiguanxi'] },
@@ -750,6 +829,7 @@ const REPLIES = [
 // (por eso 很 no tiene 不/也/都 ni 也 tiene 们: 我不忙, 我都好 o 我们很好 también serían válidas)
 const BLANK_WRONG = {
   '在': ['吗', '呢', '很', '们'], '了': ['很', '都', '们', '也'],
+  '去': ['吗', '呢', '很', '们'], '有': ['吗', '呢', '很', '们'], '太': ['吗', '呢', '们', '的'],
   '吗': ['也', '很', '都', '们'], '呢': ['吗', '很', '都', '们'], '也': ['吗', '呢', '喝', '男'],
   '很': ['吗', '呢', '们', '男'], '都': ['吗', '呢', '喝', '忙'], '不': ['吗', '呢', '男', '口'],
   '忙': ['吗', '呢', '们', '都'], '好': ['吗', '呢', '们', '都'], '要': ['吗', '呢', '忙', '大'],
@@ -901,7 +981,8 @@ function toneWhy(picked, right) {
 [['日', '月'], ['日', '白'], ['日', '田'], ['百', '白'], ['口', '田'], ['大', '小'], ['水', '小'], ['心', '小'], ['只', '口'], ['言', '请'],
  ['号', '好'], ['号', '月'], ['天', '大'], ['星期', '生日'], ['非常', '超级'], ['学生', '学院'], ['大学', '学院'], ['医院', '医生'], ['学习', '学生'],
  ['语言', '外语'], ['什么', '谁'], ['的', '都'], ['在', '再'], ['这儿', '那儿'], ['那儿', '哪儿'], ['知道', '认识'],
- ['没关系', '不客气'], ['小姐', '姐姐'], ['坐', '在'], ['饭', '餐厅'], ['晚', '好'], ['用', '月'], ['加拿大', '加油'], ['加拿大', '美国']].forEach(([a, b]) => {
+ ['没关系', '不客气'], ['小姐', '姐姐'], ['坐', '在'], ['饭', '餐厅'], ['晚', '好'], ['用', '月'], ['太', '大'], ['今天', '明天'], ['明天', '昨天'], ['时候', '时间'], ['冷', '热'], ['有', '没有'], ['去', '来'],
+ ['儿子', '女儿'], ['妹妹', '姐姐'], ['亚洲', '欧洲'], ['亚洲人', '欧洲人'], ['打球', '打'], ['说', '谁'], ['找', '我'], ['加拿大', '加油'], ['加拿大', '美国']].forEach(([a, b]) => {
   if (!(CONFUSABLE[a] || (CONFUSABLE[a] = [])).includes(b)) CONFUSABLE[a].push(b);
   if (!(CONFUSABLE[b] || (CONFUSABLE[b] = [])).includes(a)) CONFUSABLE[b].push(a);
 });
@@ -923,6 +1004,17 @@ const HINTS = {};
  ['学生', '学院', '学生 = estudiante · 学院 = instituto, escuela'],
  ['大学', '学院', '大学 = universidad · 学院 = instituto, escuela'],
  ['医院', '医生', '医院 = hospital · 医生 = médico'],
+ ['时候', '时间', '时候 = momento (什么时候 = ¿cuándo?) · 时间 = tiempo libre (有时间吗？)'],
+ ['天气', '天', '天气 = el tiempo que hace · 天 = día; cielo'],
+ ['今天', '明天', '今天 = hoy · 明天 = mañana · 昨天 = ayer'],
+ ['明天', '昨天', '明天 = mañana · 昨天 = ayer'],
+ ['有', '没有', '有 = tener · no tener = 没有 (nunca 不有)'],
+ ['冷', '热', '冷 = frío · 热 = calor'],
+ ['太', '大', '太 = demasiado (大 con un punto) · 大 = grande'],
+ ['去', '来', '去 = ir (alejarse) · 来 = venir (acercarse)'],
+ ['儿子', '女儿', '儿子 = hijo · 女儿 = hija (女 = mujer)'],
+ ['妹妹', '姐姐', '妹妹 = hermana menor · 姐姐 = hermana mayor'],
+ ['亚洲', '欧洲', '亚洲 = Asia · 欧洲 = Europa'],
  ['在', '再', 'Suenan igual (zài): 在 = estar (en un sitio) · 再 = otra vez (再见)'],
  ['那儿', '哪儿', 'nàr (4.º tono) = allí · nǎr (3.er tono) = ¿dónde?'],
  ['这儿', '那儿', '这儿 = aquí (cerca) · 那儿 = allí (lejos)'],
@@ -1976,14 +2068,27 @@ const THEMES = {
   gracias: { seal: '谢', name: 'Gracias y perdón', short: 'Gracias', desc: '谢谢 · 对不起 · 再见',
              vocab: '谢谢 不谢 不用谢 不客气 对不起 没关系 再见 再 见 知道 不用 用 晚 了',
              phrases: 'xiexie buxie buyongxie bukeqi duibuqi meiguanxi laiWanLe zaijian buZhidao heLeKafei haoLe buyong meiguanxiZj' },
+  tiempo:  { seal: '天', name: 'El tiempo y cuándo', short: 'Cuándo', desc: '今天 · 明天 · 天气', dates: true,
+             vocab: '今天 明天 昨天 现在 时候 什么时候 时间 天气 冷 热 太 下雨 星期 天',
+             phrases: 'tianqiHao tianqiQ jintianLeng jintianRe taiLeng xiayu zuotianXq jintianXq mingtianJian xq2Jian jtYouyong mtDaqiu shihouQ xianzaiQu shijianQ meiShijian' },
+  planes:  { seal: '去', name: 'Hacer planes', short: 'Planes', desc: '我们去游泳，好吗？',
+             vocab: '去 游泳 打球 打 球 京剧 怎么样 有意思 有 没有 说 遍 抱歉 恐怕 行',
+             phrases: 'jingjuQ youYisi youyongQ taiHaoLe daqiuQ baoqian quZg quHeKafei hanyuZmyQ buTaiHao zaiShuo xiexieNimen' },
   chars:   { seal: '字', name: 'Caracteres', short: 'Caracteres', desc: '丁 刀 匕 贝 玉…', vocab: v => !!v.c },
 };
+// Ampliaciones de las temáticas con lo de las lecciones 5 y 6
+for (const [k, v, ph] of [
+  ['pais', '亚洲 亚洲人 欧洲 欧洲人', 'yazhouren ouzhouren'],
+  ['quien', '儿子 女儿 儿 妹妹', 'zheErzi zheNver youMeimei'],
+  ['xue', '学 教室', 'zaiXue zaiJiaoshi'],
+  ['donde', '厕所 洗手间 教室 找', 'cesuoQ xishoujian zhaoLaoshi zaiJiaoshi'],
+]) { THEMES[k].vocab += ' ' + v; THEMES[k].phrases += ' ' + ph; }
 for (const t of Object.values(THEMES)) for (const f of ['vocab', 'phrases']) {
   if (typeof t[f] === 'string') { const set = new Set(t[f].split(' ')); t[f + 'Set'] = set; t[f] = f === 'vocab' ? v => set.has(v.chino) : P => set.has(P.id); }
   else if (!t[f]) t[f] = () => false;
 }
-const LESSON_KEYS = ['all', '1', '2', '3', '4', '5'], CONTENTS = [...LESSON_KEYS, ...Object.keys(THEMES)];
-const LESSON_SEAL = { all: '全', 1: '一', 2: '二', 3: '三', 4: '四', 5: '五' };
+const LESSON_KEYS = ['all', '1', '2', '3', '4', '5', '6'], CONTENTS = [...LESSON_KEYS, ...Object.keys(THEMES)];
+const LESSON_SEAL = { all: '全', 1: '一', 2: '二', 3: '三', 4: '四', 5: '五', 6: '六' };
 const contentInfo = k => THEMES[k] || (k === 'all' ? { seal: '全', name: 'Todo', short: 'Todo' } : { seal: LESSON_SEAL[k], name: 'Lección ' + k, short: 'Lección ' + k });
 const QS = new URLSearchParams(location.search), LS = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 // Los antiguos temas «Números» y «Caracteres» ahora son contenido (temática) con el ejercicio «Palabras»
